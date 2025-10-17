@@ -1,0 +1,21 @@
+.word-cloud-table {
+    display: flex;
+    vertical-align: top;
+    margin-left: 10px;
+    margin-right: 10px;
+    width: 100%;
+    flex-wrap: wrap;
+    color: rgb(56, 111, 229);
+
+    div {
+        margin-top: 0px;
+        margin-bottom: 0px;
+        margin-right: 5px;
+        margin-left: 0px;
+        cursor: pointer;
+
+        span {
+            font-size: 14px;
+        }
+    }
+}

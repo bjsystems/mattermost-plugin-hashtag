@@ -1,0 +1,38 @@
+@baseUrl=http://localhost:8065
+@pluginUrl={{baseUrl}}/plugins/com.tnitech.plugins.hashtag/api/v1
+@incomingWebhook={{baseUrl}}/hooks/p15xju4wufn1umn7ru4f3cauyh
+@accessToken=dcm5bn854ib63yzgediq86bnfe
+@userId=shbae
+@teamId=unp5jt98e3rz8m3u1p4mq5ysrr
+# @teamId=a44dnmchmfna3k7w9bgro6msir
+@channelId=e3sfagmfhjdodesfmqmtgxsyoy
+
+### Hashtag 리스트 가져오기
+GET {{pluginUrl}}/{{teamId}}/lists
+Authorization: Bearer {{accessToken}}
+Accept: application/vnd.github.v3+json
+
+### 팀에 등록된 Post 리스트 가져오기
+GET {{pluginUrl}}/{{teamId}}/posts
+Authorization: Bearer {{accessToken}}
+Accept: application/vnd.github.v3+json
+
+### 메시지 Posting (해시태그 포함)
+POST {{baseUrl}}/api/v4/posts HTTP/1.1
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "channel_id": "{{channelId}}",
+    "message": "안녕하세요, 이 채널에 메시지를 보냅니다! \n #hello #world"
+}
+
+### 메시지 Posting (해시태그 포함2)
+POST {{baseUrl}}/api/v4/posts HTTP/1.1
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "channel_id": "{{channelId}}",
+    "message": "안녕하세요, 이 채널에 메시지를 보냅니다! \n #world"
+}
